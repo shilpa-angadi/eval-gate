@@ -1,5 +1,5 @@
 [project]
-name = "evalgate"
+name = "eval-gate"
 version = "0.1.0"
 description = "Fail CI when evaluation metrics regress past your thresholds — a tiny keyless eval gate as a CLI, library and GitHub Action"
 readme = "README.md"

@@ -36,7 +36,7 @@ fails the job. See [`examples/workflow.yml`](examples/workflow.yml).
 ## As a CLI / pip package
 
 ```bash
-pip install evalgate
+pip install eval-gate
 evalgate check --results results.json --thresholds thresholds.json   # exit 1 if the gate fails
 evalgate check --results results.json --thresholds thresholds.json --json
 ```
