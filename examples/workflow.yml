@@ -1,0 +1,13 @@
+# Drop this into .github/workflows/ of any repo that writes an eval results JSON.
+name: eval
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ... your step that produces eval/results.json ...
+      - uses: shilpa-angadi/eval-gate@v0.1.0
+        with:
+          results: eval/results.json
+          thresholds: eval/thresholds.json

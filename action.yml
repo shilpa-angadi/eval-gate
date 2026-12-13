@@ -1,0 +1,29 @@
+name: 'Eval Gate'
+description: 'Fail the build when evaluation metrics regress past your thresholds.'
+author: 'Shilpa Angadi'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  results:
+    description: 'Path to a results JSON file (metric -> value)'
+    required: true
+  thresholds:
+    description: 'Path to a thresholds JSON file (metric -> number, or {min, max})'
+    required: true
+  python-version:
+    description: 'Python version to run the gate with'
+    required: false
+    default: '3.12'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install evalgate
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run the eval gate
+      shell: bash
+      run: evalgate check --results "${{ inputs.results }}" --thresholds "${{ inputs.thresholds }}"

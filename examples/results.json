@@ -1,0 +1,6 @@
+{
+  "recall_at_10": 0.49,
+  "ndcg_at_10": 0.0497,
+  "faithfulness": 0.62,
+  "p95_latency_ms": 180
+}
