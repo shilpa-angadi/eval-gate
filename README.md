@@ -8,6 +8,8 @@ my model repos, pulled out so any project can drop it in. No keys, no services, 
 
 ## Demo
 
+![evalgate passing a clean run, then failing when the thresholds tighten past the metrics](https://raw.githubusercontent.com/shilpa-angadi/eval-gate/demo-media/demo.gif)
+
 ```console
 $ evalgate check --results examples/results.json --thresholds examples/thresholds.json
   [PASS] recall_at_10        0.49  (x >= 0.4)
